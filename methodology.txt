@@ -1,0 +1,53 @@
+﻿制作口径与数据来源
+
+截止日期：2026-11-24。2026 年月初取价至 11 月，另加 2026-11-24 完整交易日开收盘均价。
+四份 PDF 共八页；每板块一页 A4 横向。建议打印时选实际大小或 100%。50 行表较密，使用 7.3 磅数字。
+
+公司范围：美国主要交易所挂牌股票，含外国公司 ADR/美国挂牌普通股，不含 OTC。已逐只检查 Yahoo 返回的美元计价、股票类型和美国交易所字段。IBKR 公共产品检索返回 401，未逐只验证 IBKR 合约，更未验证个人账户权限。因此本套是美国挂牌股票候选清单，不是已核验的个人账户可交易清单。
+
+市值排名：按 2026-11-24 Stock Analysis 页面公布的公司市值，在各页定义的范围内排序。不是各历史取价日的市值排名；因按当前名单回溯价格，存在幸存者偏差，不能直接当作历史可投资组合回测。外国公司按公司整体市值排名，价格对应美国证券。科技巨头及网络安全为精选名单，排名只在精选名单内有效；其余页按注明行业范围选取前 N 家。
+
+半导体：合并 Semiconductors 与 Semiconductor Equipment & Materials。EDA 软件公司不在这两个分类中，故未加入。
+科技巨头：20 家常见大型科技、软件、网络与平台公司，包含七巨头；不是当前严格市值最大的科技公司集合。
+网络安全：23 家重点公司，覆盖网络、云、身份、应用、数据安全及数据恢复，不宣称穷尽所有网络安全上市公司。
+电力：电力公用事业、独立发电及兼营燃气的电力企业，排除纯水务与纯燃气。
+国防：使用宽口径航空航天与国防行业，含商业航空航天及执法装备，不等于纯军工收入排名。
+消费：必需消费与可选消费合并。不同页的公司可以重复，单页同一公司不同股份类别不重复。
+
+价格：每个单元格均为（Yahoo chart 日线 open + close）/ 2，使用同口径拆股调整开盘与收盘，不使用含现金分红调整的 adjclose。这是两个时点的算术平均，不是买卖价中点、成交量加权均价或全天平均价。这些历史价格可能随拆股、ADR 比例及其他公司行动被追溯调整，不一定等于当日交易屏幕上的原始名义报价；也不代表含分红总收益。先对来源浮点数保留六位小数以消除二进制尾差，计算均值后按四舍五入保留两位小数。
+休市处理：用 SPY 的实际美股交易日序列确定要求日期当日或其后第一个市场交易日，再按该确切日期读取各证券开盘及收盘价计算均值。若该证券尚未上市，则记 IPO，不延后到该证券上市日。所有缺值均核对 firstTradeDate，未发现上市后选定日期报价缺失。
+
+价格明细 CSV 提供每个单元格的要求日期、实际日期、开盘价、收盘价、均价、状态、交易所、首次交易日及来源链接。市值字段是来源显示的四舍五入数值，单位十亿美元。
+
+IBKR 权限说明：https://www.interactivebrokers.com/support/faq/content/64162164
+Yahoo 复权解释：https://help.yahoo.com/kb/SLN28256.html
+Yahoo 数据请求模板：https://query1.finance.yahoo.com/v8/finance/chart/{SYMBOL}?period1=1735689600&period2=1795564800&interval=1d&events=splits%2Cdiv
+
+医疗｜市值前 50 家
+https://stockanalysis.com/stocks/sector/healthcare/
+
+半导体｜市值前 50 家
+https://stockanalysis.com/stocks/industry/semiconductors/
+https://stockanalysis.com/stocks/industry/semiconductor-equipment-and-materials/
+
+科技巨头｜重点 20 家
+https://stockanalysis.com/stocks/sector/technology/
+https://stockanalysis.com/stocks/industry/internet-content-and-information/
+https://stockanalysis.com/stocks/sector/consumer-discretionary/
+
+网络安全｜重点 23 家
+https://stockanalysis.com/stocks/sector/technology/
+
+能源｜市值前 20 家
+https://stockanalysis.com/stocks/sector/energy/
+
+电力｜市值前 20 家
+https://stockanalysis.com/stocks/sector/utilities/
+
+航空航天与国防｜20 家
+https://stockanalysis.com/stocks/industry/aerospace-and-defense/
+
+消费｜市值前 20 家
+https://stockanalysis.com/stocks/sector/consumer-staples/
+https://stockanalysis.com/stocks/sector/consumer-discretionary/
+
